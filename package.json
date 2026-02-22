@@ -1,0 +1,32 @@
+{
+    "name": "pebble-odin-test",
+    "author": "fishy",
+    "version": "1.0.0",
+    "keywords": [
+        "pebble-watchface"
+    ],
+    "private": true,
+    "dependencies": {},
+    "pebble": {
+        "displayName": "pebble-odin-test",
+        "uuid": "d05bd40d-558c-4522-8a41-9afad4746682",
+        "sdkVersion": "3",
+        "enableMultiJS": true,
+        "targetPlatforms": [
+            "aplite",
+            "basalt",
+            "chalk",
+            "diorite",
+            "emery",
+            "flint",
+            "gabbro"
+        ],
+        "watchapp": {
+            "watchface": false
+        },
+        "messageKeys": [],
+        "resources": {
+            "media": []
+        }
+    }
+}
