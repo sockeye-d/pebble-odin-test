@@ -74,7 +74,7 @@ def build(bld):
 
 def build_odin(bld, target_node):
     mkdr_cmd = "mkdir -p odin/"
-    odin_cmd = "odin build ${SRC}/odin -target=freestanding_arm32 -microarch=cortex-m3 -no-entry-point -build-mode:obj -out:odin/"
+    odin_cmd = "odin build ${SRC}/odin -target=freestanding_arm32 -microarch=cortex-m3 -no-entry-point -build-mode:obj -reloc-mode:pic -out:odin/"
     link_cmd = "arm-none-eabi-gcc -r $(find odin/ -name '*.o' -not -name 'odin_partial_link.o') -o ${TGT}"
     # This feels cursed (just don't use floats in odin :>)
     obcp_cmd = "arm-none-eabi-objcopy --remove-section=.ARM.attributes ${TGT}"

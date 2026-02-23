@@ -1,23 +1,29 @@
 #include <pebble.h>
 
-extern int get_5(); // Provided from Odin.
+void app_log_int(const uint32_t num) {
+	APP_LOG(APP_LOG_LEVEL_DEBUG, "%ld", num);
+}
+
+void app_log_odin(const uint8_t log_level, const char *src_filename, const int32_t src_line_number, const char *msg) {
+	// app_log(log_level, src_filename, src_line_number, "Logging from Odin!");
+	APP_LOG(APP_LOG_LEVEL_DEBUG, "%s", msg);
+}
+
+extern int app_main(); // Provided from Odin.
 
 static Window *s_window;
 static TextLayer *s_text_layer;
 
 static void prv_select_click_handler(ClickRecognizerRef recognizer, void *context) {
 	text_layer_set_text(s_text_layer, "Select");
-	APP_LOG(APP_LOG_LEVEL_ERROR, "This is very important: %d", get_5());
 }
 
 static void prv_up_click_handler(ClickRecognizerRef recognizer, void *context) {
 	text_layer_set_text(s_text_layer, "Up");
-	APP_LOG(APP_LOG_LEVEL_ERROR, "This is very important: %d", get_5());
 }
 
 static void prv_down_click_handler(ClickRecognizerRef recognizer, void *context) {
 	text_layer_set_text(s_text_layer, "Down");
-	APP_LOG(APP_LOG_LEVEL_ERROR, "This is very important: %d", get_5());
 }
 
 static void prv_click_config_provider(void *context) {
@@ -56,11 +62,5 @@ static void prv_deinit(void) {
 }
 
 int main(void) {
-	prv_init();
-
-	APP_LOG(APP_LOG_LEVEL_DEBUG, "Done initializing, pushed window: %p", s_window);
-	APP_LOG(APP_LOG_LEVEL_ERROR, "This is very important 12345: %d", get_5());
-
-	app_event_loop();
-	prv_deinit();
+    app_main();
 }
