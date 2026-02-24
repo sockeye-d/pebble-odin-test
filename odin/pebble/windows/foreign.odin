@@ -1,4 +1,4 @@
-package window
+package windows
 
 import "../graphics"
 
@@ -16,6 +16,10 @@ foreign _ {
 	create :: proc() -> Window ---
 	// Destroys a Window previously created by window_create.
 	destroy :: proc(window: Window) ---
+	// Sets the click configuration provider callback function on the window.
+	// This will automatically setup the input handlers of the window as well to use
+	// the click recognizer subsystem.
+	set_click_config_provider :: proc(window: Window, provider: Click_Config_Provider) ---
 	// Sets the click configuration provider callback function on the window.
 	// This will automatically setup the input handlers of the window as well to use
 	// the click recognizer subsystem.
@@ -131,4 +135,37 @@ foreign _ {
 	// @param window The window to look for on the window stack
 	// @return true if the window is currently on the window stack.
 	stack_contains_window :: proc(window: Window) -> bool ---
+
+	@(require_results)
+	layer_get_window :: proc(layer: graphics.Layer) -> Window ---
+}
+
+foreign _ {
+	// Gets the click count.
+	// You can use this inside a click handler implementation to get the click count for multi_click
+	// and (repeated) click events.
+	//
+	// @param recognizer The click recognizer for which to get the click count
+	//
+	// @return The number of consecutive clicks, and for auto-repeating the number of repetitions.
+	@(require_results)
+	click_number_of_clicks_counted :: proc(recognizer: Click_Recognizer_Ref) -> u8 ---
+
+	// Gets the button identifier.
+	// You can use this inside a click handler implementation to get the button id for the click event.
+	//
+	// @param recognizer The click recognizer for which to get the button id that caused the click event
+	//
+	// @return the ButtonId of the click recognizer
+	@(require_results)
+	click_recognizer_get_button_id :: proc(recognizer: Click_Recognizer_Ref) -> Button_Id ---
+
+	// Is this a repeating click.
+	// You can use this inside a click handler implementation to find out whether this is a repeating click or not.
+	//
+	// @param recognizer The click recognizer for which to find out whether this is a repeating click.
+	//
+	// @return true if this is a repeating click.
+	@(require_results)
+	click_recognizer_is_repeating :: proc(recognizer: Click_Recognizer_Ref) -> bool ---
 }

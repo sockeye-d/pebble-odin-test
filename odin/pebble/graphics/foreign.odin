@@ -24,3 +24,22 @@ foreign _ {
 	@(require_results)
 	color_legible_over :: proc(background_color: Color) -> Color ---
 }
+
+@(default_calling_convention = "c")
+foreign _ {
+	layer_add_child :: proc(parent: Layer, child: Layer) ---
+	layer_remove_child_layers :: proc(parent: Layer) ---
+	layer_insert_below_sibling :: proc(layer_to_insert: Layer, below_sibling_layer: Layer) ---
+	layer_insert_above_sibling :: proc(layer_to_insert: Layer, above_sibling_layer: Layer) ---
+
+	layer_set_hidden :: proc(layer: Layer, hidden: bool = true) ---
+	@(require_results)
+	layer_get_hidden :: proc(layer: Layer) -> bool ---
+
+	layer_set_clips :: proc(layer: Layer, clips: bool = true) ---
+	@(require_results)
+	layer_get_clips :: proc(layer: Layer) -> bool ---
+
+	@(require_results)
+	layer_get_data :: proc(layer: Layer) -> rawptr ---
+}

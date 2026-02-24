@@ -2,15 +2,14 @@ package layers
 
 import "../graphics"
 
-foreign _ {
-	@(require_results)
-	text_layer_create :: proc(frame: graphics.Rect) -> TextLayer ---
-}
-
 @(link_prefix = "text_layer_")
 @(default_calling_convention = "c")
 foreign _ {
-	destroy_text_layer :: proc(text_layer: TextLayer) ---
+	@(private)
+	@(require_results, link_name = "text_layer_create")
+	create_basic :: proc(frame: graphics.Rect) -> TextLayer ---
+	@(link_name = "text_layer_destroy")
+	destroy :: proc(text_layer: TextLayer) ---
 	set_text :: proc(text_layer: TextLayer, text: cstring) ---
 	@(require_results)
 	get_text :: proc(text_layer: TextLayer) -> cstring ---
@@ -23,4 +22,6 @@ foreign _ {
 	restore_default_text_flow_and_paging :: proc(text_layer: TextLayer) ---
 	get_content_size :: proc(text_layer: TextLayer) -> graphics.Size ---
 	set_size :: proc(text_layer: TextLayer, max_size: graphics.Size) ---
+	@(require_results)
+	get_layer :: proc(text_layer: TextLayer) -> graphics.Layer ---
 }

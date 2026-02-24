@@ -1,4 +1,4 @@
-package window
+package windows
 
 // Button ID values
 Button_Id :: enum {

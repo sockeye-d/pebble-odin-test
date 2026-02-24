@@ -24,7 +24,7 @@ def configure(ctx):
 
 
 def build(bld):
-    odin_partial_link_node = bld.bldnode.make_node("odin/odin_partial_link.o")
+    odin_partial_link_node = bld.bldnode.make_node("odin/odin.o")
 
     bld.add_group("odin")
 
@@ -40,6 +40,7 @@ def build(bld):
     cached_env = bld.env
     for platform in bld.env.TARGET_PLATFORMS:
         bld.env = bld.all_envs[platform]
+        print(bld.env)
         bld.set_group(bld.env.PLATFORM_NAME)
         app_elf = "{}/pebble-app.elf".format(bld.env.BUILD_DIR)
         bld.pbl_build(
@@ -74,12 +75,11 @@ def build(bld):
 
 def build_odin(bld, target_node):
     mkdr_cmd = "mkdir -p odin/"
-    odin_cmd = "odin build ${SRC}/odin -target=freestanding_arm32 -microarch=cortex-m3 -no-entry-point -build-mode:obj -reloc-mode:pic -out:odin/"
-    link_cmd = "arm-none-eabi-gcc -r $(find odin/ -name '*.o' -not -name 'odin_partial_link.o') -o ${TGT}"
+    odin_cmd = "odin build ${SRC}/odin -target=freestanding_arm32 -microarch=cortex-m3 -no-entry-point -build-mode:obj -reloc-mode:pic -use-single-module -out:odin/odin.o"
     # This feels cursed (just don't use floats in odin :>)
     obcp_cmd = "arm-none-eabi-objcopy --remove-section=.ARM.attributes ${TGT}"
     bld(
-        rule=f"{mkdr_cmd} && {odin_cmd} && {link_cmd} && {obcp_cmd}",
+        rule=f"{mkdr_cmd} && {odin_cmd} && {obcp_cmd}",
         source=bld.path,
         target=target_node,
     )

@@ -2,6 +2,7 @@ package colors
 
 import "../graphics"
 
+Transparent: graphics.Color : 0b00000000
 Black: graphics.Color : 0b11000000
 OxfordBlue: graphics.Color : 0b11000001
 DukeBlue: graphics.Color : 0b11000010
